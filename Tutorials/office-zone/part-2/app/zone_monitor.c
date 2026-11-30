@@ -303,9 +303,6 @@ static iot_component_t *zone_monitor_config (iot_container_t *container, const i
       iot_log_error (logger, "%s: invalid SparkplugConfig", ZONE_MONITOR_TYPE);
       return NULL;
     }
-    /* StaticMode is not read by xrt_spg_app_config_settings_init_from_iot, so
-     * set it here. */
-    app_cfg.settings.static_mode = iot_data_string_map_get_bool (spg_config, "StaticMode", false);
   }
 
   zone_monitor_t *zm = calloc (1, sizeof (*zm));
