@@ -15,7 +15,6 @@ mosquitto_pub -t spBv1.0/${SPARKPLUG_GROUP}/REQUEST/${SPARKPLUG_NODE}/canbus -m 
           "CANbus": {
             "Standard": "J1939",
             "ID": 2364539902,
-            "DataSize": 8,
             "NetType": "Ethernet",
             "Port": 20001,
             "CommType": "TCP",
@@ -32,7 +31,6 @@ mosquitto_pub -t spBv1.0/${SPARKPLUG_GROUP}/REQUEST/${SPARKPLUG_NODE}/canbus -m 
           "CANbus": {
             "Standard": "J1939",
             "ID": 2364539902,
-            "DataSize": 8,
             "NetType": "Ethernet",
             "Port": 20001,
             "CommType": "TCP",
@@ -49,7 +47,6 @@ mosquitto_pub -t spBv1.0/${SPARKPLUG_GROUP}/REQUEST/${SPARKPLUG_NODE}/canbus -m 
           "CANbus": {
             "Standard": "J1939",
             "ID": 2364539902,
-            "DataSize": 8,
             "NetType": "Ethernet",
             "Port": 20001,
             "CommType": "TCP",
