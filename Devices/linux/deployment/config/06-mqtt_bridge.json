@@ -1,0 +1,18 @@
+{
+  "Library": "libxrt-mqtt-bridge.so",
+  "Factory": "xrt_mqtt_bridge_factory",
+  "Bus": "04-bus",
+  "Logger": "00-logger",
+  "Patterns": [
+    { "Pattern": "device/#", "QoS": 0 }
+  ],
+  "MQTTConfig": {
+    "ServerURI": "tcp://localhost:1883",
+    "ClientID": "xrt-linux-device-example",
+    "QoS": 0,
+    "ClientConfig": {
+      "MQTTVersion": 5,
+      "CleanStart": true
+    }
+  }
+}
