@@ -1,6 +1,6 @@
 /// File Device Service Example
 /// Generates configuration for the File device service with Sparkplug MQTT bridge.
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/devices/file.pkl"
 import "@XRT/bridge/sparkplug_bridge.pkl"

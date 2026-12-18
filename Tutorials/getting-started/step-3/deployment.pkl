@@ -1,4 +1,4 @@
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/devices/virtual.pkl"
 import "@XRT/bridge/sparkplug_bridge.pkl"

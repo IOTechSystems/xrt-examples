@@ -1,8 +1,8 @@
 /// Multiple Device Services Example
 /// Generates configuration for BACnet IP, Modbus TCP, and OPC UA device services colocated
-/// on a single node with a Sparkplug MQTT bridge. All three device services and the bridge
+/// in a single application with a Sparkplug MQTT bridge. All three device services and the bridge
 /// share one Debug-level logger.
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/core/XRT.pkl"
 import "@XRT/devices/bacnet.pkl"

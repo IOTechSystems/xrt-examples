@@ -12,7 +12,7 @@ data on an MQTT broker as Sparkplug B.
 | `xrt.env` | Environment variables for the Xrt container |
 | `mosquitto/mosquitto.conf` | Broker configuration (anonymous access - tutorial only) |
 | `simulator/office-zone.lua` | Simulator script: zone temperature, setpoint, occupancy and fan |
-| `PklProject`, `deployment.pkl` | PKL node description the Xrt configuration is generated from |
+| `PklProject`, `deployment.pkl` | PKL application description the Xrt configuration is generated from |
 | `deployment/config/`, `deployment/state/bacnet_ip/` | Xrt configuration, generated from `deployment.pkl` when you run it (not committed) |
 | `deployment/bacnet_ip/profiles/` | Device profile for the office zone controller |
 
