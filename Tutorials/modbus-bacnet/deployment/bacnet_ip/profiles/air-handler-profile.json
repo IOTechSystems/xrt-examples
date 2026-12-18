@@ -1,0 +1,45 @@
+{
+  "apiVersion": "v2",
+  "name": "air-handler-profile",
+  "manufacturer": "IOTech",
+  "description": "An air handling unit with a supply fan, as found in a plant room",
+  "labels": ["tutorial", "plant-room"],
+  "deviceResources": [
+    {
+      "name": "supply-air-temperature",
+      "description": "Temperature of the air leaving the unit (BACnet analog input 0)",
+      "attributes": { "type": 0, "instance": 0, "property": 85 },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "°C" }
+    },
+    {
+      "name": "return-air-temperature",
+      "description": "Temperature of the air returning to the unit (BACnet analog input 1)",
+      "attributes": { "type": 0, "instance": 1, "property": 85 },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "°C" }
+    },
+    {
+      "name": "fan-speed",
+      "description": "Measured fan speed (BACnet analog input 2)",
+      "attributes": { "type": 0, "instance": 2, "property": 85 },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "%" }
+    },
+    {
+      "name": "fan-speed-setpoint",
+      "description": "Fan speed the unit is asked to run at (BACnet analog output 0)",
+      "attributes": { "type": 1, "instance": 0, "property": 85 },
+      "properties": { "valueType": "Float32", "readWrite": "RW", "units": "%" }
+    },
+    {
+      "name": "fan-status",
+      "description": "Whether the fan is running: 0 is stopped, 1 is running (BACnet binary input 0)",
+      "attributes": { "type": 3, "instance": 0, "property": 85 },
+      "properties": { "valueType": "UInt32", "readWrite": "R" }
+    },
+    {
+      "name": "fan-command",
+      "description": "Start or stop the fan: 0 is stop, 1 is start (BACnet binary output 0)",
+      "attributes": { "type": 4, "instance": 0, "property": 85 },
+      "properties": { "valueType": "UInt32", "readWrite": "RW" }
+    }
+  ]
+}

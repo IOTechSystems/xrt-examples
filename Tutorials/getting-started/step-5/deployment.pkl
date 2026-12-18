@@ -3,11 +3,11 @@ extends "@XRT/core/standard_application.pkl"
 import "@XRT/devices/virtual.pkl"
 import "@XRT/bridge/sparkplug_bridge.pkl"
 
-/// The office zone: a virtual device, using the office-zone-profile device profile
-local office = virtual.device("office-zone", "office-zone-profile", new virtual.VirtualProtocolType {})
+/// A simulated temperature sensor: a virtual device, using the temperature-sensor-profile device profile
+local sensor = virtual.device("temperature-sensor", "temperature-sensor-profile", new virtual.VirtualProtocolType {})
 
-/// Read every resource of the office zone every 5 seconds
-local schedule = office.new_schedule("office-zone-schedule", Set(".*"), 5.s)
+/// Read every resource of the temperature sensor every 5 seconds
+local schedule = sensor.new_schedule("temperature-sensor-schedule", Set(".*"), 5.s)
 
 system =
   standardSystem("tutorial-server", "${SPARKPLUG_NODE}")
@@ -22,10 +22,10 @@ system =
       })
     |> virtual.instance("virtual")
     |> virtual.withVirtualOptions("virtual", (s) -> (s) {
-        // Read devices and schedules from deployment/state/virtual, where they are generated
-        state_dir = "${XRT_DEPLOYMENT_DIR}/state/virtual"
+        // Read devices and schedules from deployment/virtual/state, where they are generated
+        state_dir = "${XRT_DEPLOYMENT_DIR}/virtual/state"
       })
-    |> withDevices("virtual", Set(office))
+    |> withDevices("virtual", Set(sensor))
     |> withSchedules("virtual", Set(schedule))
 
 output {

@@ -2,18 +2,18 @@ extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/devices/virtual.pkl"
 
-/// The office zone: a virtual device, using the office-zone-profile device profile
-local office = virtual.device("office-zone", "office-zone-profile", new virtual.VirtualProtocolType {})
+/// A simulated temperature sensor: a virtual device, using the temperature-sensor-profile device profile
+local sensor = virtual.device("temperature-sensor", "temperature-sensor-profile", new virtual.VirtualProtocolType {})
 
 system =
   minimalSystem()
     |> withLogLevel("Info")
     |> virtual.instance("virtual")
     |> virtual.withVirtualOptions("virtual", (s) -> (s) {
-        // Read devices from deployment/state/virtual, where they are generated
-        state_dir = "${XRT_DEPLOYMENT_DIR}/state/virtual"
+        // Read devices from deployment/virtual/state, where they are generated
+        state_dir = "${XRT_DEPLOYMENT_DIR}/virtual/state"
       })
-    |> withDevices("virtual", Set(office))
+    |> withDevices("virtual", Set(sensor))
     // No schedules yet: you add one in the next step
     |> withSchedules("virtual", Set())
 

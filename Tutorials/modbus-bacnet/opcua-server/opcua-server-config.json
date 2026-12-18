@@ -1,0 +1,11 @@
+{
+  "Port": 4840,
+  "EnableSparkplug": true,
+  "SparkplugConfig": {
+    "IssueDREBIRTHS": true,
+    "IssueNREBIRTHS": true,
+    "EnableDACK": true,
+    "EnableNACK": true,
+    "ACKTimeout": 5000
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "apiVersion": "v2",
+  "name": "energy-meter-profile",
+  "manufacturer": "IOTech",
+  "description": "A three-phase energy meter, as found on the supply of a plant room",
+  "labels": ["tutorial", "plant-room"],
+  "deviceResources": [
+    {
+      "name": "voltage",
+      "description": "Line voltage. The register holds tenths of a volt",
+      "attributes": {
+        "primaryTable": "INPUT_REGISTERS",
+        "startingAddress": 0,
+        "rawType": "UInt16",
+        "scale": 0.1
+      },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "V" }
+    },
+    {
+      "name": "current",
+      "description": "Line current. The register holds hundredths of an ampere",
+      "attributes": {
+        "primaryTable": "INPUT_REGISTERS",
+        "startingAddress": 1,
+        "rawType": "UInt16",
+        "scale": 0.01
+      },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "A" }
+    },
+    {
+      "name": "active-power",
+      "description": "Active power, in a signed 32-bit integer over two registers",
+      "attributes": {
+        "primaryTable": "INPUT_REGISTERS",
+        "startingAddress": 2
+      },
+      "properties": { "valueType": "Int32", "readWrite": "R", "units": "W" }
+    },
+    {
+      "name": "frequency",
+      "description": "Supply frequency. The register holds hundredths of a hertz",
+      "attributes": {
+        "primaryTable": "INPUT_REGISTERS",
+        "startingAddress": 4,
+        "rawType": "UInt16",
+        "scale": 0.01
+      },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "Hz" }
+    },
+    {
+      "name": "energy-total",
+      "description": "Energy imported since installation. The two registers hold hundredths of a kilowatt-hour",
+      "attributes": {
+        "primaryTable": "INPUT_REGISTERS",
+        "startingAddress": 6,
+        "rawType": "UInt32",
+        "scale": 0.01
+      },
+      "properties": { "valueType": "Float32", "readWrite": "R", "units": "kWh" }
+    },
+    {
+      "name": "demand-period",
+      "description": "Length of the demand averaging period, in minutes",
+      "attributes": {
+        "primaryTable": "HOLDING_REGISTERS",
+        "startingAddress": 0
+      },
+      "properties": { "valueType": "UInt16", "readWrite": "RW", "units": "min" }
+    },
+    {
+      "name": "load-relay",
+      "description": "The relay that switches the monitored load: true is closed (load on)",
+      "attributes": {
+        "primaryTable": "COILS",
+        "startingAddress": 0
+      },
+      "properties": { "valueType": "Bool", "readWrite": "RW" }
+    }
+  ]
+}

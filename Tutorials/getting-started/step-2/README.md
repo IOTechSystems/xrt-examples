@@ -1,16 +1,16 @@
-# Getting Started with Xrt - Step 2: Add a Virtual Device
+# Running Edge Connect 4 for the First Time - Step 2: Add a Virtual Device
 
-The completed project for Step 2 of the Edge Connect Getting Started with Xrt tutorial. The step-by-step guide is in
-the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started > Tutorials > Getting Started
-with Xrt**.
+The completed project for Step 2 of the Edge Connect "Running Edge Connect 4 for the First Time" tutorial. The
+step-by-step guide is in the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started >
+Tutorials > Running Edge Connect 4 for the First Time**.
 
-Adds the Virtual device service, and an `office-zone` device whose `zone-temperature` follows a sine wave.
+Adds the Virtual device service, and a `temperature-sensor` device whose `temperature` follows a sine wave.
 
 | Path | What it is |
 |---|---|
 | `deployment.pkl`, `PklProject` | PKL description the Xrt configuration is generated from |
-| `deployment/virtual/profiles/` | Device profile for the office zone |
-| `deployment/config/`, `deployment/state/virtual/` | Xrt configuration and devices, generated from `deployment.pkl` when you run it (not committed) |
+| `deployment/virtual/profiles/` | Device profile for the temperature sensor |
+| `deployment/config/`, `deployment/virtual/state/` | Xrt configuration and devices, generated from `deployment.pkl` when you run it (not committed) |
 | `docker-compose.yml`, `xrt.env` | The Xrt container and its environment variables |
 
 ## Prerequisites
@@ -21,5 +21,5 @@ Adds the Virtual device service, and an `office-zone` device whose `zone-tempera
 
 ## Run it
 
-Follow the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started > Tutorials > Getting
-Started with Xrt > Add a Virtual Device**.
+Follow the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started >
+Tutorials > Running Edge Connect 4 for the First Time > Add a Virtual Device**.
