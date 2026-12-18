@@ -5,6 +5,8 @@ ARG XRT_IMAGE=iotechsys/xrt:4.0
 
 FROM ${XRT_IMAGE} AS builder
 
+# The package of the Xrt release in the image: pass --build-arg XRT_PACKAGE=... if it is not iotech-xrt-4.0
+ARG XRT_PACKAGE=iotech-xrt-4.0
 ARG IOTECH_APT_REPO=https://iotech.jfrog.io/iotech/debian-release
 ARG IOTECH_APT_KEY=https://iotech.jfrog.io/artifactory/api/gpg/key/public
 
@@ -16,7 +18,7 @@ RUN apt-get update \
   && echo "deb [signed-by=/usr/share/keyrings/iotech.gpg] ${IOTECH_APT_REPO} $(lsb_release -cs) main" > /etc/apt/sources.list.d/iotech.list \
   && apt-get update \
   && apt-get install -y --no-install-recommends \
-       "iotech-xrt-4.0-dev=$(dpkg-query -W -f '${Version}' iotech-xrt-4.0)" \
+       "${XRT_PACKAGE}-dev=$(dpkg-query -W -f '${Version}' ${XRT_PACKAGE})" \
        "iotech-iot-1.7-dev=$(dpkg-query -W -f '${Version}' iotech-iot-1.7)"
 
 WORKDIR /build
