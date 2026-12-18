@@ -1,8 +1,8 @@
-# Getting Started with Xrt - Step 1: Your First Xrt Node
+# Running Edge Connect 4 for the First Time - Step 1: Your First Xrt Node
 
-The completed project for Step 1 of the Edge Connect Getting Started with Xrt tutorial. The step-by-step guide is in
-the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started > Tutorials > Getting Started
-with Xrt**.
+The completed project for Step 1 of the Edge Connect "Running Edge Connect 4 for the First Time" tutorial. The
+step-by-step guide is in the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started >
+Tutorials > Running Edge Connect 4 for the First Time**.
 
 An application with only Xrt's core components: a logger, the bus, two thread pools and a scheduler.
 
@@ -20,5 +20,5 @@ An application with only Xrt's core components: a logger, the bus, two thread po
 
 ## Run it
 
-Follow the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started > Tutorials > Getting
-Started with Xrt > Your First Xrt Node**.
+Follow the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started >
+Tutorials > Running Edge Connect 4 for the First Time > Your First Xrt Node**.

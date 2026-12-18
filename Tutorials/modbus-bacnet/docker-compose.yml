@@ -1,0 +1,123 @@
+name: xrt-modbus-bacnet
+
+services:
+  # Simulated equipment
+
+  modbus-sim:
+    image: iotechsys/pymodbus-sim:1.1
+    container_name: modbus-sim
+    command:
+      - --profile
+      - /profiles/energy-meter-profile.json
+      - --script
+      - /sim/energy-meter.py
+      - --delay
+      - "1"
+      - --comm
+      - tcp
+      - --port
+      - "502"
+    volumes:
+      - ./deployment/modbus/profiles:/profiles:ro
+      - ./simulators/modbus:/sim:ro
+    networks:
+      plant:
+        ipv4_address: 172.30.50.11
+
+  bacnet-sim:
+    image: iotechsys/bacnet-sim:2.2
+    container_name: bacnet-sim
+    command:
+      - --instance
+      - "4201"
+      - --name
+      - air-handler
+      - --script
+      - /sim/air-handler.lua
+    volumes:
+      - ./simulators/bacnet:/sim:ro
+    networks:
+      plant:
+        ipv4_address: 172.30.50.12
+
+  # Messaging
+
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-broker
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "1883:1883"
+    networks:
+      - plant
+
+  sparkplug-client:
+    image: iotechsys/sparkplug-client:3.2
+    container_name: sparkplug-client
+    command: ["sub", "-h", "mqtt-broker", "-t", "spBv1.0/#", "-quiet", "--webui", "-webui-port", "8090"]
+    ports:
+      - "8090:8090"
+    depends_on:
+      - mqtt-broker
+    networks:
+      - plant
+
+  # Edge Connect
+
+  xrt:
+    image: iotechsys/xrt:4.0
+    container_name: xrt
+    env_file: xrt.env
+    # Show Xrt's log output as soon as it is written
+    tty: true
+    # Run Xrt as your user, so that the files it writes in deployment/ stay yours to change. If your
+    # user and group IDs (id -u, id -g) are not 1000, set XRT_UID and XRT_GID to them
+    user: "${XRT_UID:-1000}:${XRT_GID:-1000}"
+    volumes:
+      # The image runs Xrt against the deployment/config directory mounted here
+      - ./deployment:/opt/iotech/xrt/4.0/deployment
+      - ./license.json:/opt/iotech/xrt/4.0/license.json:ro
+    depends_on:
+      - mqtt-broker
+      - modbus-sim
+      - bacnet-sim
+    networks:
+      - plant
+
+  opcua-server:
+    image: iotechsys/connect-opc-ua-server:4.0
+    container_name: opcua-server
+    environment:
+      XRT_LICENSE_FILE: /opt/iotech/xrt/4.0/license.json
+      XRT_MQTT_BROKER: mqtt://mqtt-broker:1883
+      SPARKPLUG_GROUP: tutorial
+      SPARKPLUG_PROTO: spb
+      SPARKPLUG_APP_ID: opcua-server
+      OPCUA_SERVER_CONFIG_FILE: /config/opcua-server-config.json
+    volumes:
+      - ./opcua-server:/config:ro
+      - ./license.json:/opt/iotech/xrt/4.0/license.json:ro
+    ports:
+      - "4840:4840"
+    depends_on:
+      - mqtt-broker
+    networks:
+      - plant
+
+  opcua-browser:
+    image: iotechsys/opc-ua-browser:1.1
+    container_name: opcua-browser
+    ports:
+      - "8080:8080"
+    depends_on:
+      - opcua-server
+    networks:
+      - plant
+
+networks:
+  plant:
+    name: xrt-modbus-bacnet
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24

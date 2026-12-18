@@ -4,8 +4,8 @@
   "type": "xrt.request:1.0",
   "op": "schedule:add",
   "schedule": {
-    "name": "meeting-room-schedule",
-    "device": "meeting-room",
+    "name": "temperature-sensor-2-schedule",
+    "device": "temperature-sensor-2",
     "resource": [".*"],
     "interval": 5000000
   }

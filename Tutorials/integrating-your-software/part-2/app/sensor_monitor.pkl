@@ -1,0 +1,22 @@
+/// The sensor monitor component (sensor_monitor.c), compiled into the sensor_monitor application.
+module sensor_monitor
+
+import "@XRT/core/XRT.pkl"
+import "@XRT/client/sparkplug_app.pkl"
+
+class SensorMonitor extends XRT.Logs {
+  hidden fixed type: XRT.ComponentType = "App::SensorMonitor"
+  /// Reference to the Bus component the Sparkplug application runs on.
+  bus: XRT.BusRef
+  /// Reference to the ThreadPool component the Sparkplug application uses.
+  thread_pool: XRT.ThreadPoolRef
+  /// Sparkplug edge node that publishes the temperature sensor.
+  node: String
+  /// Sparkplug device of the temperature sensor.
+  device: String
+  /// Degrees C below the high limit at which the alarm output is switched off again. Defaults to 0.5.
+  hysteresis: Float?
+  /// Sparkplug application settings.
+  @XRT.Key { id = "SparkplugConfig" }
+  sparkplug_config: sparkplug_app.SparkplugAppConfig?
+}

@@ -1,0 +1,34 @@
+{
+  "group": "tutorial",
+  "node": "xrt-node",
+  "device": "temperature-sensor",
+  "metrics": [
+    {
+      "name": "temperature:present-value",
+      "datatype": 9,
+      "alias": 1,
+      "properties": {
+        "valueType": "float32",
+        "readWrite": "R"
+      }
+    },
+    {
+      "name": "high-limit:present-value",
+      "datatype": 9,
+      "alias": 2,
+      "properties": {
+        "valueType": "float32",
+        "readWrite": "RW"
+      }
+    },
+    {
+      "name": "alarm-output:present-value",
+      "datatype": 7,
+      "alias": 3,
+      "properties": {
+        "valueType": "uint32",
+        "readWrite": "RW"
+      }
+    }
+  ]
+}

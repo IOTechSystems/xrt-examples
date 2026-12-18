@@ -36,9 +36,9 @@ system =
         app_state_wait = List()
       })
     |> modbus.instance("modbus")
-    // Read devices and schedules from deployment/state/modbus, where they are generated
+    // Read devices and schedules from deployment/modbus/state, where they are generated
     |> modbus.withModbusOptions("modbus", (s) -> (s) {
-        state_dir = "${XRT_DEPLOYMENT_DIR}/state/modbus"
+        state_dir = "${XRT_DEPLOYMENT_DIR}/modbus/state"
       })
     |> withDevices("modbus", Set(enclosure, rack1, rack2))
     |> withSchedules("modbus", Set(
@@ -48,7 +48,7 @@ system =
       ))
     |> opcua.instance("opcua")
     |> opcua.withOPCUAOptions("opcua", (s) -> (s) {
-        state_dir = "${XRT_DEPLOYMENT_DIR}/state/opcua"
+        state_dir = "${XRT_DEPLOYMENT_DIR}/opcua/state"
       })
     |> withDevices("opcua", Set(meter))
     |> withSchedules("opcua", Set(
