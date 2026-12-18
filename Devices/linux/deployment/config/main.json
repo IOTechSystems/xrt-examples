@@ -1,9 +1,10 @@
 {
-  "logger":"IOT::Logger",
-  "logger_debug":"IOT::Logger",
-  "log_exporter":"XRT::LogExporter",
-  "pool":"IOT::ThreadPool",
-  "sched":"IOT::Scheduler",
-  "bus":"XRT::Bus",
-  "linux_device":"XRT::LinuxDevice"
+  "00-logger":"IOT::Logger",
+  "01-logger_debug":"IOT::Logger",
+  "02-sched":"IOT::Scheduler",
+  "03-pool":"IOT::ThreadPool",
+  "04-bus":"XRT::Bus",
+  "05-log_exporter":"XRT::LogExporter",
+  "06-mqtt_bridge":"XRT::MQTTBridge",
+  "07-linux_device":"XRT::LinuxDevice"
 }

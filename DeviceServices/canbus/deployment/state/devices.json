@@ -9,7 +9,6 @@
         "CANbus": {
           "Standard": "J1939",
           "ID": 2364539902,
-          "DataSize": 8,
           "NetType": "Ethernet",
           "Port": 20001,
           "CommType": "TCP",
