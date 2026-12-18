@@ -1,6 +1,6 @@
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
-/// A node with only Xrt's core components: a logger, the bus, two thread pools and a scheduler
+/// An application with only Xrt's core components: a logger, the bus, two thread pools and a scheduler
 system =
   minimalSystem()
     |> withLogLevel("Info")

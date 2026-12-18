@@ -1,7 +1,7 @@
 /// Container Device Example
 /// Demonstrates a Lua transform alongside a Virtual device service, with no MQTT bridge or
 /// Sparkplug - suitable for embedding in a container where data is processed in-process.
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/core/XRT.pkl"
 import "@XRT/util/lua.pkl"

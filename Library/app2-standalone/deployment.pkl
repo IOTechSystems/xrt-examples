@@ -1,4 +1,4 @@
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/server/sparkplug.pkl"
 import "@XRT/bridge/mqtt_bridge.pkl"

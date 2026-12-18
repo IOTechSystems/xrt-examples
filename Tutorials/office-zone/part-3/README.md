@@ -17,7 +17,7 @@ the same process:
 | `app/main.c`, `app/zone_monitor.c`, `app/zone_monitor.h` | The application. As in Part 2, plus an `AppId` option for the zone monitor |
 | `app/Dockerfile` | Builds the application on the Xrt image |
 | `app/zone_monitor.pkl` | PKL class for the zone monitor component |
-| `deployment.pkl` | The Part 1 node description, plus the zone monitor |
+| `deployment.pkl` | The Part 1 application description, plus the zone monitor |
 | `app.env` | Environment variables for the application container |
 | `deployment/bacnet_ip/` | The office zone device profile |
 | `deployment/config/`, `deployment/state/bacnet_ip/` | The configuration, generated from `deployment.pkl` when you run it (not committed) |

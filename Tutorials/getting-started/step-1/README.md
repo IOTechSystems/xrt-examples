@@ -4,7 +4,7 @@ The completed project for Step 1 of the Edge Connect Getting Started with Xrt tu
 the [Edge Connect documentation](https://docs.iotechsys.com/), under **Getting Started > Tutorials > Getting Started
 with Xrt**.
 
-A node with only Xrt's core components: a logger, the bus, two thread pools and a scheduler.
+An application with only Xrt's core components: a logger, the bus, two thread pools and a scheduler.
 
 | Path | What it is |
 |---|---|

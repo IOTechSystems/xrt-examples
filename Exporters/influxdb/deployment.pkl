@@ -2,8 +2,8 @@
 /// Generates configuration for the Virtual device service exporting data to an InfluxDB 3
 /// database (with its InfluxDB v2 compatible write API), with a dedicated debug logger on the exporter. Device service data is published as
 /// Sparkplug, so the exporter runs a Sparkplug application (sparkplug_config) to export it, on a
-/// standard node, whose Sparkplug node publishes the NBIRTH the application requires.
-extends "@XRT/core/standard_node.pkl"
+/// standard application, whose Sparkplug node publishes the NBIRTH the application requires.
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/core/XRT.pkl"
 import "@XRT/devices/virtual.pkl"
@@ -17,7 +17,7 @@ local virtual_device = virtual.device(
   new virtual.VirtualProtocolType {},
 )
 
-/// A dedicated Debug-level logger for the InfluxDB exporter, separate from the node's shared
+/// A dedicated Debug-level logger for the InfluxDB exporter, separate from the application's shared
 /// Warn-level logger.
 local exporter_logger = new XRT.Logger {
   name = "logger_debug"

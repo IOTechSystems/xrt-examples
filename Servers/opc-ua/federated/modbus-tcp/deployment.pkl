@@ -1,7 +1,7 @@
-/// OPC UA Server Example (Federated) - Modbus TCP Device Service Node
-/// Generates configuration for the Modbus TCP device service node, which publishes
-/// its data over Sparkplug MQTT to a separate federated OPC UA server node.
-extends "@XRT/core/standard_node.pkl"
+/// OPC UA Server Example (Federated) - Modbus TCP Device Service Application
+/// Generates configuration for the Modbus TCP device service application, which publishes
+/// its data over Sparkplug MQTT to a separate federated OPC UA server application.
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/devices/modbus.pkl"
 import "@XRT/bridge/sparkplug_bridge.pkl"

@@ -5,7 +5,7 @@ Connect documentation](https://docs.iotechsys.com/), under **Getting Started > T
 
 This folder contains everything from [Part 1](../part-1/README.md), plus the zone monitor: a Sparkplug
 application written in C, using XRT's Sparkplug application library (`sparkplug/sparkplug_app.h`). It follows
-the office zone published by the Xrt node, and switches the fan on when the zone is more than 1 °C above its
+the office zone published by the Xrt deployment, and switches the fan on when the zone is more than 1 °C above its
 setpoint.
 
 The zone monitor can learn about the office zone in three ways, each with its own configuration:

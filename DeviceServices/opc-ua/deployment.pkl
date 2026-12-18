@@ -1,7 +1,7 @@
 /// OPC UA Device Service Example
 /// Generates configuration for the OPC UA device service with Sparkplug MQTT bridge. Both
 /// the device service and the bridge share one Debug-level logger.
-extends "@XRT/core/standard_node.pkl"
+extends "@XRT/core/standard_application.pkl"
 
 import "@XRT/core/XRT.pkl"
 import "@XRT/devices/opcua.pkl"
