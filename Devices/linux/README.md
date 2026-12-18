@@ -29,7 +29,7 @@ This is assuming that the following pre-requisites are satisfied:
 - XRT is installed
 - LD_LIBRARY_PATH has been correctly set
 - XRT_LICENSE_FILE has been set to the location of the xrt license
-- An MQTT broker is running on `localhost:1883`, with no authentication. To use another broker, change `ServerURI` in [`deployment/config/06-mqtt_bridge.json`](deployment/config/06-mqtt_bridge.json). The broker is only needed for the MQTT bridge: without it the metrics are still logged on the console, and the bridge logs a `Connect failed` warning each time it retries.
+- An MQTT broker is running. [`deployment/config/06-mqtt_bridge.json`](deployment/config/06-mqtt_bridge.json) reads its address and credentials from `XRT_MQTT_BROKER`, `XRT_MQTT_USERNAME` and `XRT_MQTT_PASSWORD`. `set_env_vars.sh` (sourced below) sets them to `tcp://localhost:1883` with no authentication; export other values after sourcing it to use another broker. The broker is only needed for the MQTT bridge: without it the metrics are still logged on the console, and the bridge logs a `Connect failed` warning each time it retries.
 
 ```bash
 cd Devices/linux

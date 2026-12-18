@@ -7,11 +7,13 @@
     { "Pattern": "device/#", "QoS": 0 }
   ],
   "MQTTConfig": {
-    "ServerURI": "tcp://localhost:1883",
+    "ServerURI": "${XRT_MQTT_BROKER}",
     "ClientID": "xrt-linux-device-example",
     "QoS": 0,
     "ClientConfig": {
       "MQTTVersion": 5,
+      "Username": "${XRT_MQTT_USERNAME}",
+      "Password": "${XRT_MQTT_PASSWORD}",
       "CleanStart": true
     }
   }
