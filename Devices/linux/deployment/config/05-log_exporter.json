@@ -1,7 +1,7 @@
 {
   "Library":"libxrt-log-exporter.so",
   "Factory":"xrt_log_exporter_factory",
-  "Bus":"bus",
-  "Logger":"logger_debug",
+  "Bus":"04-bus",
+  "Logger":"01-logger_debug",
   "Pattern":"device/#"
 }
