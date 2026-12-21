@@ -19,9 +19,9 @@
         "valueType": "Uint64",
         "scale": 1,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 3,
-        "unit": "bit"
+        "minimum": 0,
+        "maximum": 3,
+        "units": "bit"
       }
     },
     {
@@ -37,9 +37,9 @@
         "valueType": "Uint64",
         "scale": 1,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 3,
-        "unit": "bit"
+        "minimum": 0,
+        "maximum": 3,
+        "units": "bit"
       }
     },
     {
@@ -55,9 +55,9 @@
         "valueType": "Float64",
         "scale": 0.4,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 100,
-        "unit": "%"
+        "minimum": 0,
+        "maximum": 100,
+        "units": "%"
       }
     },
     {
@@ -73,9 +73,9 @@
         "valueType": "Uint64",
         "scale": 1,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 3,
-        "unit": "bit"
+        "minimum": 0,
+        "maximum": 3,
+        "units": "bit"
       }
     },
     {
@@ -91,9 +91,9 @@
         "valueType": "Float64",
         "scale": 0.4,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 100,
-        "unit": "%"
+        "minimum": 0,
+        "maximum": 100,
+        "units": "%"
       }
     },
     {
@@ -109,9 +109,9 @@
         "valueType": "Uint64",
         "scale": 1,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 250,
-        "unit": "%"
+        "minimum": 0,
+        "maximum": 250,
+        "units": "%"
       }
     },
     {
@@ -127,9 +127,9 @@
         "valueType": "Float64",
         "scale": 0.4,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 100,
-        "unit": "%"
+        "minimum": 0,
+        "maximum": 102,
+        "units": "%"
       }
     },
     {
@@ -145,9 +145,9 @@
         "valueType": "Float64",
         "scale": 0.4,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 100,
-        "unit": "%"
+        "minimum": 0,
+        "maximum": 102,
+        "units": "%"
       }
     },
     {
@@ -163,9 +163,9 @@
         "valueType": "Uint8",
         "scale": 1,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 3,
-        "unit": "bit"
+        "minimum": 0,
+        "maximum": 3,
+        "units": "bit"
       }
     },
     {
@@ -181,9 +181,9 @@
         "valueType": "Uint64",
         "scale": 1,
         "offset": 0,
-        "minVal": 0,
-        "maxVal": 3,
-        "unit": "bit"
+        "minimum": 0,
+        "maximum": 3,
+        "units": "bit"
       }
     }
   ]
