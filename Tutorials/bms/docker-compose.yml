@@ -158,6 +158,7 @@ services:
     container_name: ekuiper
     environment:
       KUIPER__BASIC__CONSOLELOG: "true"
+      KUIPER__BASIC__RESTIP: "0.0.0.0"
       KUIPER__BASIC__RESTPORT: "59720"
     volumes:
       - ekuiper-data:/kuiper/data
