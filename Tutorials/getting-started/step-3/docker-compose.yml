@@ -32,4 +32,4 @@ services:
       - ./deployment:/opt/iotech/xrt/4.0/deployment
       - ./license.json:/opt/iotech/xrt/4.0/license.json:ro
     depends_on:
-      - mqtt-broker
+      - sparkplug-client
