@@ -137,7 +137,7 @@ services:
         condition: service_healthy
 
   connect-ui:
-    image: iotechsys/connect-ui:1.0
+    image: iotechsys/connect-ui:4.0
     container_name: connect-ui
     environment:
       EDGE_SECURITY_SECRET_STORE: "false"
